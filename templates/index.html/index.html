@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Book Studio</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      align-self: flex-start;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    p { margin: 0 0 16px; color: #94a3b8; font-size: 0.95rem; }
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 12px;
+    }
+    .count { font-size: 0.85rem; color: #94a3b8; }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>PDF Book Studio</h1>
+    <p>Apna text likhein ya paste karein aur turant PDF book download karein.</p>
+    <form action="/export" method="POST">
+      <textarea id="content" name="content" maxlength="5000" placeholder="Yahan apna book text likhein ya paste karein..." required></textarea>
+      <div class="footer">
+        <span class="count"><span id="charCount">0</span> / 5000</span>
+        <button type="submit">Download PDF</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    const ta = document.getElementById('content');
+    const cc = document.getElementById('charCount');
+    ta.addEventListener('input', () => { cc.textContent = ta.value.length; });
+  </script>
+</body>
+</html>
